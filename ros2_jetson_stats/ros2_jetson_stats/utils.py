@@ -154,7 +154,7 @@ def cpu_status(hardware, name, cpu):
     ========== ================= =======================================
     online     Bool              Status core
     governor   str               Type of governor running on the core
-    freq       dict              Frequency of the core 
+    freq       dict              Frequency of the core
     info_freq  dict              Frequency of the core
     idle_state dict              All Idle state running
     user       float             User percentage utilization
@@ -352,20 +352,46 @@ def power_status(hardware, power):
     ============= =================== ====================================================
     """
     values = []
-    # Make list power
-    for rail_name in sorted(power['rail']):
-        value = power['rail'][rail_name]
-        watt_name = rail_name.replace("VDD_", "").replace(
-            "POM_", "").replace("_", " ")
-        values += [KeyValue(key="Name", value=watt_name),
-                   KeyValue(key="Current Power",
-                            value=str(int(value['curr']))),
-                   KeyValue(key="Average Power", value=str(int(value['avg'])))]
+
+    # Safely handle power['rail'] - might not exist or be empty
+    if power and isinstance(power, dict) and 'rail' in power and isinstance(power['rail'], dict):
+        # Make list power
+        for rail_name in sorted(power['rail']):
+            value = power['rail'][rail_name]
+            watt_name = rail_name.replace("VDD_", "").replace(
+                "POM_", "").replace("_", " ")
+            # Safely get curr and avg with defaults
+            curr_val = value.get('curr', 0) if isinstance(value, dict) else 0
+            avg_val = value.get('avg', 0) if isinstance(value, dict) else 0
+            values += [KeyValue(key="Name", value=watt_name),
+                       KeyValue(key="Current Power",
+                                value=str(int(curr_val))),
+                       KeyValue(key="Average Power", value=str(int(avg_val)))]
+
+    # Handle power['tot'] with error checking
+    try:
+        if power and isinstance(power, dict) and 'tot' in power:
+            tot = power['tot']
+            if isinstance(tot, dict):
+                # Try different possible key names for current
+                curr = tot.get('curr', tot.get('current', tot.get('power', 0)))
+                avg = tot.get('avg', tot.get('average', 0))
+            else:
+                curr = 0
+                avg = 0
+        else:
+            curr = 0
+            avg = 0
+    except (KeyError, TypeError, AttributeError) as e:
+        # Fallback if structure is unexpected
+        curr = 0
+        avg = 0
+
     # Make voltage diagnostic status
     d_volt = DiagnosticStatus(
         name='jetson_stats power',
         message='curr={curr}mW avg={avg}mW'.format(
-            curr=int(power['tot']['curr']), avg=int(power['tot']['avg'])),
+            curr=int(curr), avg=int(avg)),
         hardware_id=hardware,
         values=values)
     return d_volt
