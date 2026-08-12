@@ -28,8 +28,6 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 # EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import rclpy
-from copy import deepcopy
 from diagnostic_msgs.msg import DiagnosticStatus, KeyValue
 
 
