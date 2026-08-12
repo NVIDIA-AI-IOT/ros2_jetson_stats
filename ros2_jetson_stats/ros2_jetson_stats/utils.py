@@ -391,9 +391,6 @@ def temp_status(hardware, temp, level_options):
     max_temp = 20
     # List all temperatures
     for key, value in temp.items():
-        if not value['online']:
-            pass
-
         values += [KeyValue(key=key, value=str(value['temp']))]
         if value['temp'] > max_temp:
             # Add last high temperature
