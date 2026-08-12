@@ -58,6 +58,7 @@ def other_status(hardware, jetson, version):
     """
     Generic information about jetson_clock and nvpmodel
     """
+    level = DiagnosticStatus.OK  # default when jetson_clocks is unavailable
     values = []
     nvpmodel = jetson.nvpmodel
     text = ""
