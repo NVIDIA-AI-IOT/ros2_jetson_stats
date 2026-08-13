@@ -82,7 +82,7 @@ class JTOPPublisher(Node):
         try:
             self.jetson.fan.profile = fan_mode
             self.jetson.fan.speed = fan_speed
-        except jtop.JtopException as e:
+        except jtop.JtopException:
             # Return same nvp model
             fan_mode = str(self.jetson.fan.profile)
             fan_speed = self.jetson.fan.speed
@@ -117,7 +117,7 @@ class JTOPPublisher(Node):
 
         try:
             self.jetson.nvpmodel = nvpmodel
-        except jtop.JtopException as e:
+        except jtop.JtopException:
             # rospy.logerr(e)
             # Return same nvp model
             nvpmodel = self.jetson.nvpmodel
