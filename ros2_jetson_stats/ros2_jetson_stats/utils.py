@@ -212,7 +212,7 @@ def gpu_status(hardware, name, gpu):
         message='{val}%'.format(val=gpu['status']['load']),
         hardware_id=hardware,
         values=[KeyValue(key='Val', value=str(gpu['status']['load'])),
-                KeyValue(key='Freq', value=str(gpu['freq'])),
+                KeyValue(key='Freq', value=str(gpu['freq']['cur'])),
                 KeyValue(key='Unit', value="khz")])
     return d_gpu
 
