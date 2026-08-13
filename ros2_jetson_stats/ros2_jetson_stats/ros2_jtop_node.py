@@ -120,10 +120,11 @@ class JTOPPublisher(Node):
         except jtop.JtopException as e:
             # rospy.logerr(e)
             # Return same nvp model
-            nvpmodel = self.jetson.nvpmodel
+            nvpmodel = getattr(cur_nvpmodel, 'id', cur_nvpmodel)
 
         while self.jetson.ok():
-            if self.jetson.nvpmodel.id == nvpmodel:
+            current_id = getattr(self.jetson.nvpmodel, 'id', self.jetson.nvpmodel)
+            if current_id == nvpmodel:
                 break
 
         resp.power_mode = str(self.jetson.nvpmodel)
