@@ -67,8 +67,8 @@ def other_status(hardware, jetson, version):
                    KeyValue(key="NV Power-Mode", value=str(nvp_name))]
         text += "NV Power[{id}] {name}".format(id=nvpmodel.id, name=nvp_name)
     jc = jetson.jetson_clocks
-    if jetson.jetson_clocks is not None:
-        if jetson.jetson_clocks.status in ["running", "inactive"]:
+    if jc is not None:
+        if jc.status in ["running", "inactive"]:
             level = DiagnosticStatus.OK
         elif "ing" in jc.status:
             level = DiagnosticStatus.WARN
